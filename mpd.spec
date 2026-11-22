@@ -9,12 +9,12 @@
 Summary:	Music Player Daemon
 Summary(pl.UTF-8):	Music Player Daemon - demon odtwarzający muzykę
 Name:		mpd
-Version:	0.24.19
+Version:	0.24.20
 Release:	1
 License:	GPL v2+
 Group:		Applications/Multimedia
 Source0:	https://www.musicpd.org/download/mpd/0.24/%{name}-%{version}.tar.xz
-# Source0-md5:	940f2b66bd1a1b22b5dbdd89f4fc7754
+# Source0-md5:	703637241be2013a2d850e892d4843cb
 Source1:	%{name}.conf
 Source2:	%{name}.init
 Source3:	%{name}.sysconfig
@@ -48,7 +48,7 @@ BuildRequires:	libfmt-devel >= 9
 BuildRequires:	libicu-devel >= 50
 BuildRequires:	libid3tag-devel
 BuildRequires:	libmad-devel
-%{?with_mod:BuildRequires:	libmikmod-devel >= 3.2}
+%{?with_mod:BuildRequires:	libmikmod-devel >= 3.3.2}
 BuildRequires:	libmms-devel >= 0.4
 BuildRequires:	libmodplug-devel
 BuildRequires:	libmpdclient-devel >= 2.15
@@ -104,7 +104,7 @@ Requires:	libao >= 0.8.3
 Requires:	libcdio-paranoia >= 0.93
 Requires:	libfmt >= 9
 Requires:	libicu >= 50
-%{?with_mod:Requires:	libmikmod >= 3.2}
+%{?with_mod:Requires:	libmikmod >= 3.3.2}
 Requires:	libmms >= 0.4
 Requires:	libmpdclient >= 2.15
 Requires:	libmpg123 >= 1.28.0
