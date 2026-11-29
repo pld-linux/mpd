@@ -9,12 +9,12 @@
 Summary:	Music Player Daemon
 Summary(pl.UTF-8):	Music Player Daemon - demon odtwarzający muzykę
 Name:		mpd
-Version:	0.24.20
+Version:	0.25
 Release:	1
 License:	GPL v2+
 Group:		Applications/Multimedia
-Source0:	https://www.musicpd.org/download/mpd/0.24/%{name}-%{version}.tar.xz
-# Source0-md5:	703637241be2013a2d850e892d4843cb
+Source0:	https://www.musicpd.org/download/mpd/0.25/%{name}-%{version}.tar.xz
+# Source0-md5:	c38a44f943755417dab2149bd06f3916
 Source1:	%{name}.conf
 Source2:	%{name}.init
 Source3:	%{name}.sysconfig
@@ -49,7 +49,6 @@ BuildRequires:	libicu-devel >= 50
 BuildRequires:	libid3tag-devel
 BuildRequires:	libmad-devel
 %{?with_mod:BuildRequires:	libmikmod-devel >= 3.3.2}
-BuildRequires:	libmms-devel >= 0.4
 BuildRequires:	libmodplug-devel
 BuildRequires:	libmpdclient-devel >= 2.15
 BuildRequires:	libmpg123-devel >= 1.28.0
@@ -65,13 +64,13 @@ BuildRequires:	libstdc++-devel >= 6:12
 BuildRequires:	libupnp-devel >= 1.8
 BuildRequires:	liburing-devel >= 2.3
 BuildRequires:	libvorbis-devel
-BuildRequires:	meson >= 1.0
+BuildRequires:	meson >= 1.2
 BuildRequires:	musepack-devel
 BuildRequires:	ninja
 BuildRequires:	nlohmann-json-devel >= 3.11
 BuildRequires:	opus-devel
 BuildRequires:	pcre-devel
-BuildRequires:	pipewire-devel >= 0.3
+BuildRequires:	pipewire-devel >= 0.3.64
 BuildRequires:	pkgconfig >= 1:0.9.0
 %{?with_pulseaudio:BuildRequires:	pulseaudio-devel >= 0.9.16}
 BuildRequires:	rpm-build >= 4.6
@@ -82,6 +81,7 @@ BuildRequires:	sphinx-pdg
 BuildRequires:	sqlite3-devel >= 3.7.3
 BuildRequires:	systemd-devel
 BuildRequires:	tar >= 1:1.22
+BuildRequires:	tinyalsa-devel >= 2.0
 BuildRequires:	twolame-devel
 BuildRequires:	wavpack-devel >= 5
 BuildRequires:	wildmidi-devel
@@ -105,7 +105,6 @@ Requires:	libcdio-paranoia >= 0.93
 Requires:	libfmt >= 9
 Requires:	libicu >= 50
 %{?with_mod:Requires:	libmikmod >= 3.3.2}
-Requires:	libmms >= 0.4
 Requires:	libmpdclient >= 2.15
 Requires:	libmpg123 >= 1.28.0
 Requires:	libnfs >= 4
@@ -116,12 +115,13 @@ Requires:	libsidplayfp >= 1.8
 Requires:	libsmbclient >= 0.2
 Requires:	libupnp >= 1.8
 Requires:	liburing >= 2.3
-Requires:	pipewire-libs >= 0.3
+Requires:	pipewire-libs >= 0.3.64
 %{?with_pulseaudio:Requires:	pulseaudio-libs >= 0.9.16}
 Requires:	shine >= 3.1
 Requires:	soxr >= 0.1.2
 Requires:	sqlite3-libs >= 3.7.3
 Requires:	systemd-units >= 1:250.1
+Requires:	tinyalsa >= 2.0
 Requires:	wavpack-libs >= 5
 Requires:	zziplib >= 0.13
 Suggests:	%{name}-icons
@@ -225,7 +225,6 @@ Pliki ikon dla Music Player Daemon (MPD).
 	-Dlibmpdclient=enabled \
 	-Dmad=enabled \
 	-Dmikmod=enabled \
-	-Dmms=enabled \
 	-Dmodplug=enabled \
 	-Dmpcdec=disabled \
 	-Dnfs=enabled \
@@ -244,6 +243,7 @@ Pliki ikon dla Music Player Daemon (MPD).
 	-Ddaemon=true \
 	-Dsystemd=enabled \
 	-Dtcp=true \
+	-Dtinyalsa=enabled \
 	-Dtwolame=enabled \
 	-Dupnp=pupnp \
 	-Dvorbis=enabled \
