@@ -9,12 +9,12 @@
 Summary:	Music Player Daemon
 Summary(pl.UTF-8):	Music Player Daemon - demon odtwarzający muzykę
 Name:		mpd
-Version:	0.25.1
+Version:	0.25.2
 Release:	1
 License:	GPL v2+
 Group:		Applications/Multimedia
 Source0:	https://www.musicpd.org/download/mpd/0.25/%{name}-%{version}.tar.xz
-# Source0-md5:	bd2e9d679d6e58ef67605fd627af1a99
+# Source0-md5:	8a11a0cf0ece3222f9fd37f0aa2dedaa
 Source1:	%{name}.conf
 Source2:	%{name}.init
 Source3:	%{name}.sysconfig
@@ -48,7 +48,7 @@ BuildRequires:	libfmt-devel >= 9
 BuildRequires:	libicu-devel >= 50
 BuildRequires:	libid3tag-devel
 BuildRequires:	libmad-devel
-%{?with_mod:BuildRequires:	libmikmod-devel >= 3.3.2}
+%{?with_mod:BuildRequires:	libmikmod-devel >= 3.3.3}
 BuildRequires:	libmodplug-devel
 BuildRequires:	libmpdclient-devel >= 2.15
 BuildRequires:	libmpg123-devel >= 1.28.0
@@ -104,7 +104,7 @@ Requires:	libao >= 0.8.3
 Requires:	libcdio-paranoia >= 0.93
 Requires:	libfmt >= 9
 Requires:	libicu >= 50
-%{?with_mod:Requires:	libmikmod >= 3.3.2}
+%{?with_mod:Requires:	libmikmod >= 3.3.3}
 Requires:	libmpdclient >= 2.15
 Requires:	libmpg123 >= 1.28.0
 Requires:	libnfs >= 4
@@ -224,7 +224,6 @@ Pliki ikon dla Music Player Daemon (MPD).
 	-Dlame=enabled \
 	-Dlibmpdclient=enabled \
 	-Dmad=enabled \
-	-Dmikmod=enabled \
 	-Dmodplug=enabled \
 	-Dmpcdec=disabled \
 	-Dnfs=enabled \
