@@ -9,12 +9,12 @@
 Summary:	Music Player Daemon
 Summary(pl.UTF-8):	Music Player Daemon - demon odtwarzający muzykę
 Name:		mpd
-Version:	0.25.2
+Version:	0.25.3
 Release:	1
 License:	GPL v2+
 Group:		Applications/Multimedia
 Source0:	https://www.musicpd.org/download/mpd/0.25/%{name}-%{version}.tar.xz
-# Source0-md5:	8a11a0cf0ece3222f9fd37f0aa2dedaa
+# Source0-md5:	392f0045f55c9f6cffdaf56cf5b6f1c4
 Source1:	%{name}.conf
 Source2:	%{name}.init
 Source3:	%{name}.sysconfig
