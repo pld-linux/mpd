@@ -1,0 +1,32 @@
+--- mpd-0.25.3/meson.build.orig	2026-12-21 22:29:31.000000000 +0100
++++ mpd-0.25.3/meson.build	2026-12-24 14:00:13.922901428 +0100
+@@ -625,6 +625,21 @@
+   install_dir = get_option('bindir')
+ endif
+ 
++libatomic_check = '''#include <atomic>
++int main(int argc, char **argv) { 
++  std::atomic<double> i(0);
++  i.load(std::memory_order_relaxed);
++  return 0;
++}'''
++if compiler.links(libatomic_check, name: '64-bit atomics')
++  libatomic_dep = declare_dependency()
++else
++  libatomic_dep = compiler.find_library('atomic', required: true)
++  if not compiler.links(libatomic_check, dependencies: [ libatomic_dep], name: '64-bit atomics')
++    error('no support for 64-bit atomics')
++  endif
++endif
++
+ mpd = build_target(
+   target_name,
+   sources,
+@@ -662,6 +677,7 @@
+     fmt_dep,
+     protocol_dep,
+     uri_dep,
++    libatomic_dep,
+   ],
+   link_args: link_args,
+   build_by_default: not get_option('fuzzer'),

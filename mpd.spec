@@ -20,6 +20,7 @@ Source2:	%{name}.init
 Source3:	%{name}.sysconfig
 Source4:	%{name}.tmpfiles
 Patch0:		thread-count-check.patch
+Patch1:		atomic.patch
 URL:		http://www.musicpd.org/
 BuildRequires:	OpenAL-devel
 BuildRequires:	adplug-devel
@@ -41,6 +42,9 @@ BuildRequires:	glib2-devel >= 1:2.28.0
 BuildRequires:	jack-audio-connection-kit-devel >= 0.100
 BuildRequires:	lame-libs-devel
 BuildRequires:	libao-devel >= 0.8.3
+%ifnarch %arch_with_atomics64
+BuildRequires:	libatomic-devel
+%endif
 BuildRequires:	libcdio-devel
 BuildRequires:	libcdio-paranoia-devel >= 0.93
 BuildRequires:	libchromaprint-devel
@@ -192,6 +196,7 @@ Pliki ikon dla Music Player Daemon (MPD).
 %prep
 %setup -q
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %meson \
